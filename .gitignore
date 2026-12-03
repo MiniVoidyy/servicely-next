@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.jks
+*.keystore
+.idea/
+*.keystore
+*.key
+*.pk8
+*. pem
+# Kotlin
+*.kateproject
+# OS
+.DS_Store
+Thumbs.db
+# Signing output
+app/release-*.apk
