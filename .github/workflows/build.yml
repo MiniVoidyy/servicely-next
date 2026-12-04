@@ -12,6 +12,7 @@ permissions:
 env:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs='-Xmx2048m'"
   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+  ANDROID_API_LEVEL: 33
 
 jobs:
   build:
@@ -31,13 +32,13 @@ jobs:
       - name: Setup Android SDK
         uses: actions/setup-android@v3
         with:
-          api-level: 33
-         ANDROID_SDK_ROO: /usr/local/lib/android/sdk
+          api-level: ${{ env.ANDROID_API_LEVEL }}
+          cache: 'gradle'
 
       - name: Accept Android SDK licenses
         run: |
-          find /usr/local/lib/android/sdk/cmdline-tools -name 'sdkmanager' -exec {} --licenses \;
-          echo "y" | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-33" "build-tools;33.0.2"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -46,7 +47,7 @@ jobs:
         run: ./gradlew wrapper --validation
 
       - name: Debug build (assembleDebug)
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --no-daemon -Dorg.gradle.jvmargs=-Xmx2048m
 
       - name: Lint (debug)
         run: ./gradlew :app:lintDebug --no-daemon || true
