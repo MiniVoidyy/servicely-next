@@ -1,60 +1,99 @@
-# servicely-next
+# ServiceLy Next
 
-A modern, feature-rich fork of Franco's **Servicely** — a root service & wakelock manager for Android — rebuilt with **Material 3 Expressive**, **Jetpack Compose**, and a tunable service-management core.
+Advanced service management app for Android with Material 3 Expressive design.
 
-> ⚠️ Requires root access. Service toggling and wakelock release need a rooted device with a working `su` binary.
+## Features
 
-## Core purpose (kept from original Servicely)
-- **Service management** — list installed packages, toggle enable/disable via `pm`
-- **Wakelock management** — view and release CPU wakelocks
-- **Root check** — verify `su` access on launch
+- **Service Management**: Start, stop, freeze, unfreeze, disable, enable services
+- **App Hibernation**: Hibernate apps to save battery and resources
+- **Auto Rules**: Create automation rules with triggers (screen off, charging, battery low, time-based, app launch) and actions
+- **Battery Optimization**: Monitor and control battery drain per app
+- **Material 3 Expressive**: Modern UI with dynamic color theming
+- **Dark Theme**: Full dark mode support
+- **Hilt DI**: Dependency injection architecture
+- **Jetpack Compose**: Modern declarative UI
 
-## Next-generation additions (service/wakelock focused)
-- **Material 3 Expressive theme** — dynamic wallpaper color, expressive typography, light/dark/system modes
-- **Service search & filter** — search by name/package, filter by category (system/network/location/sensor/account/other)
-- **Service groups** — create groups of services and bulk enable/disable with one tap
-- **Wakelock auto-release** — auto-release wakelocks on boot (toggle in settings)
-- **Category chips** — quickly filter services by type
-- **Service details screen** — per-app detail view (extensible)
-- **Settings** — theme mode, dynamic color, show system services, auto-disable on boot, auto-release wakelocks, show category chips
-- **Bottom navigation** — Dashboard, Services, Wakelocks, Groups, Settings
-- **Deep links** — `servicely-next://services`, `servicely-next://wakelocks`, `servicely-next://settings`, etc.
+## Project Structure
 
-## Tech stack
-- **Language:** Kotlin
-- **UI:** Jetpack Compose + Material 3 Expressive
-- **Navigation:** Navigation Compose + Hilt Navigation
-- **DI:** Hilt
-- **Async:** Coroutines + Flow
-- **Data:** DataStore Preferences, Shell-based root commands
-- **Architecture:** Repository + UseCase + ViewModel (MVVM)
-- **Min SDK:** 21 (Android 5+) | **Target SDK:** 35
-
-## Project structure
 ```
-servicely-next/
-├── app/src/main/java/com/servicelynext/
-│   ├── di/                # Hilt modules
-│   ├── data/              # Repositories, preferences, shell datasource, models
-│   ├── domain/            # Use cases
-│   └── ui/                # Compose screens, theme, components, viewmodels, routes
-├── app/src/main/res/      # Values, themes, drawables, xml
-├── app/build.gradle.kts
+service-ly-next/
+├── app/
+│   ├── build.gradle.kts
+│   ├── proguard-rules.pro
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/servicelynext/
+│       │   ├── ServiceLyApplication.kt
+│       │   ├── data/
+│       │   │   ├── ServiceMonitorService.kt
+│       │   │   ├── AppHibernationService.kt
+│       │   │   └── BootReceiver.kt
+│       │   ├── domain/
+│       │   │   ├── Models.kt
+│       │   │   └── ServiceRepository.kt
+│       │   └── ui/
+│       │       ├── main/
+│       │       │   ├── MainActivity.kt
+│       │       │   └── MainViewModel.kt
+│       │       ├── apps/AppsScreen.kt
+│       │       ├── rules/RulesScreen.kt
+│       │       ├── services/ServicesScreen.kt
+│       │       ├── settings/SettingsScreen.kt
+│       │       └── theme/
+│       │           ├── Theme.kt
+│       │           └── Type.kt
+│       └── res/
+│           ├── drawable/
+│           │   ├── ic_servicely_logo.xml
+│           │   ├── ic_launcher_background.xml
+│           │   └── ic_launcher_foreground.xml
+│           ├── mipmap-*/
+│           │   ├── ic_launcher.xml
+│           │   └── ic_launcher_round.xml
+│           ├── values/
+│           │   ├── colors.xml
+│           │   ├── strings.xml
+│           │   └── themes.xml
+│           ├── values-night/
+│           │   └── themes.xml
+│           └── xml/
+│               └── data_extraction_rules.xml
 ├── build.gradle.kts
 ├── settings.gradle.kts
-└── gradle/libs.versions.toml
+├── gradle.properties
+└── gradle/wrapper/
+    └── gradle-wrapper.properties
 ```
 
-## Setup
-1. Open the folder in **Android Studio** (Ladybug+ / Hedgehog).
-2. Sync the Gradle project.
-3. Run on a rooted device/emulator (API 21+).
+## Requirements
 
-## Root note
-This app executes shell commands as root. Grant root when prompted by Magisk/APatch/KernelSU. The app checks for root on launch and shows a root setup screen if unavailable.
+- Android Studio (latest)
+- Android SDK 34
+- Kotlin 1.9+
+- Jetpack Compose
+- Hilt for dependency injection
 
-## CI
-GitHub Actions (`.github/workflows/build.yml`) builds the debug APK on every push/PR to `main`/`master` and uploads it as an artifact.
+## Permissions
 
-## License
-MIT. Inspired by [franciscofranco's Servicely](https://github.com/franciscofranco). This is an independent re-implementation ("next"), not the original binary.
+- `FOREGROUND_SERVICE` - For background monitoring
+- `RECEIVE_BOOT_COMPLETED` - Start on boot
+- `WRITE_SETTINGS` - System settings access
+- `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` - Battery optimization control
+- `ACCESS_NETWORK_STATE` - Network monitoring
+- `INTERNET` - Network access
+
+## Roadmap
+
+- [x] Material 3 Expressive UI
+- [x] Service management CRUD
+- [x] App hibernation
+- [x] Auto rules engine
+- [x] Hilt DI
+- [ ] Root access integration
+- [ ] Accessibility service integration
+- [ ] Widget support
+- [ ] Quick settings tiles
+- [ ] Backup/restore
+- [ ] Export/import rules
+- [ ] Log viewer
+- [ ] Battery stats dashboard

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "servicely-next"
+rootProject.name = "service-ly-next"
 include(":app")
