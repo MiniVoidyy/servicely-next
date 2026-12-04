@@ -12,6 +12,7 @@ permissions:
 env:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs='-Xmx2048m'"
   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+  ANDROID_API_LEVEL: 33
 
 jobs:
   build:
@@ -28,16 +29,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Android SDK tools
+      - name: Setup Android SDK
+        uses: google-github-actions/setup-android@v4
+        with:
+          api-level: ${{ env.ANDROID_API_LEVEL }}
+
+      - name: Accept Android SDK licenses
         run: |
-          mkdir -p /usr/local/lib/android/sdk/cmdline-tools/latest
-          cd /usr/local/lib/android/sdk/cmdline-tools/latest
-          curl -sL "https://dl.google.com/android/repository/commandlinetools-linux-10406573_latest.zip" -o cmdline-tools.zip
-          unzip cmdline-tools.zip
-          cd cmdline-tools/latest
-          mkdir -p lib
-          mv bin lib/
-          echo "y" | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
+          yes | sdkmanager --licenses
           sdkmanager "platforms;android-33" "build-tools;33.0.2"
 
       - name: Grant execute permission for gradlew
